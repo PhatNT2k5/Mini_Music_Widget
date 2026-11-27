@@ -5,6 +5,7 @@
   "windows": ["main"],
   "permissions": [
     "core:default",
+    "core:window:allow-start-dragging",
     "allow-win-close",
     "allow-win-minimize",
     "allow-win-toggle-pin",
