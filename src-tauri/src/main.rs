@@ -318,7 +318,6 @@ fn main() {
                 .remote(format!("http://localhost:{PORT}/"))
                 .remote(format!("http://localhost:{PORT}/*"))
                 .window("main")
-                .permission("core:default");
                 .permission("core:default")
                 .permission("core:window:allow-start-dragging");
             for p in APP_PERMISSIONS {
