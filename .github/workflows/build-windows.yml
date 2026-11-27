@@ -1,0 +1,41 @@
+name: Build Windows
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cài Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache build
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Cài tauri-cli
+        run: cargo install tauri-cli --version "^2" --locked
+
+      - name: Build
+        run: cargo tauri build
+
+      - name: Gom file
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path out | Out-Null
+          Copy-Item src-tauri/target/release/miniplayer.exe out/MiniPlayer.exe
+          Get-ChildItem src-tauri/target/release/bundle/nsis/*.exe |
+            ForEach-Object { Copy-Item $_.FullName out/ }
+
+      - name: Tải lên
+        uses: actions/upload-artifact@v4
+        with:
+          name: MiniPlayer-windows
+          path: out/*

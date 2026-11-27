@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>ARCHIVE · YT-Music</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* ============================================================
+   MÀU NHẤN: sửa danh sách ACCENTS trong <script> bên dưới,
+   bấm đèn LED cam cạnh chữ ARCHIVE để đổi màu.
+   ============================================================ */
+:root { --accent: #ff8c1a; --accent-soft: #ff8c1a99; }
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; user-select: none; }
+button { font-family: inherit; }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+[data-tauri-drag-region] { cursor: default; }
+button:active span, #prev:active, #next:active, #shuffle:active, #repeat:active { transform: translateY(1px); }
+#play:active { transform: scale(0.96); }
+#play:hover, #linkBtn:hover { filter: brightness(1.08); }
+@keyframes ad-eq{0%{transform:scaleY(.4)}40%{transform:scaleY(1)}75%{transform:scaleY(.65)}100%{transform:scaleY(.4)}}
+@keyframes ad-led{0%,100%{filter:brightness(1.15)}50%{filter:brightness(.8)}}
+.bar-i { flex: 1 1 0; min-width: 0; background: repeating-linear-gradient(0deg, var(--accent) 0 2px, transparent 2px 3px); filter: drop-shadow(0 0 2px var(--accent)); transform-origin: 50% 100%; animation: ad-eq 1s ease-in-out infinite; }
+.paused .bar-i, .paused #led { animation-play-state: paused; }
+.paused .bar-i { transform: scaleY(.25); animation: none; }
+#cover.has > * { display: none; }
+#shuffle, #repeat { color: #efe6d6; }
+#shuffle.on, #repeat.on { color: var(--accent); }
+#yt { position: fixed; left: 0; top: 0; width: 2px; height: 2px; opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="app" style="font-family: 'Chakra Petch', 'Segoe UI', sans-serif">
+
+<div style="width: 560px; height: 252px; position: relative; font-family: 'Chakra Petch', 'Segoe UI', sans-serif; overflow: hidden">
+
+  <div aria-hidden="true" style="position: absolute; left: 110px; top: 1px; width: 74px; height: 12px; background: #121214; clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 100%, 0 100%)"></div>
+  <div aria-hidden="true" style="position: absolute; left: 112px; top: 3px; width: 70px; height: 10px; background: linear-gradient(180deg, #3c3d42 0%, #26272b 100%); clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 100%, 0 100%)"></div>
+  <div aria-hidden="true" style="position: absolute; left: 354px; top: 0px; width: 84px; height: 13px; background: #121214; clip-path: polygon(9px 0, calc(100% - 9px) 0, 100% 100%, 0 100%)"></div>
+  <div aria-hidden="true" style="position: absolute; left: 356px; top: 2px; width: 80px; height: 11px; background: linear-gradient(180deg, #3c3d42 0%, #26272b 100%); clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 100%, 0 100%)"></div>
+  <div aria-hidden="true" style="position: absolute; left: 466px; top: 3px; width: 34px; height: 9px; background: #121214; clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 100%, 0 100%)"></div>
+  <div aria-hidden="true" style="position: absolute; left: 468px; top: 4px; width: 30px; height: 7px; background: var(--accent); clip-path: polygon(3px 0, calc(100% - 3px) 0, 100% 100%, 0 100%)"></div>
+
+  <div aria-hidden="true" style="position: absolute; left: 4px; top: 6px; width: 552px; height: 240px; background: #0e0e10; clip-path: polygon(22px 0, calc(100% - 22px) 0, 100% 22px, 100% calc(100% - 22px), calc(100% - 22px) 100%, 22px 100%, 0 calc(100% - 22px), 0 22px)"></div>
+  <div aria-hidden="true" style="position: absolute; left: 6px; top: 8px; width: 548px; height: 236px; background: linear-gradient(180deg, #34353a 0%, #232428 55%, #1a1b1e 100%); clip-path: polygon(21px 0, calc(100% - 21px) 0, 100% 21px, 100% calc(100% - 21px), calc(100% - 21px) 100%, 21px 100%, 0 calc(100% - 21px), 0 21px)"></div>
+
+  <div aria-hidden="true" style="position: absolute; left: 0px; top: 36px; width: 12px; height: 30px; background: #121214; clip-path: polygon(5px 0, 100% 0, 100% 100%, 5px 100%, 0 calc(100% - 5px), 0 5px)"></div>
+  <div aria-hidden="true" style="position: absolute; left: 2px; top: 38px; width: 10px; height: 26px; background: linear-gradient(90deg, #26272b 0%, #3c3d42 100%); clip-path: polygon(4px 0, 100% 0, 100% 100%, 4px 100%, 0 calc(100% - 4px), 0 4px)"></div>
+  <div aria-hidden="true" style="position: absolute; left: 0px; top: 184px; width: 12px; height: 38px; background: #121214; clip-path: polygon(5px 0, 100% 0, 100% 100%, 5px 100%, 0 calc(100% - 5px), 0 5px)"></div>
+  <div aria-hidden="true" style="position: absolute; left: 2px; top: 186px; width: 10px; height: 34px; background: linear-gradient(90deg, #26272b 0%, #3c3d42 100%); clip-path: polygon(4px 0, 100% 0, 100% 100%, 4px 100%, 0 calc(100% - 4px), 0 4px)"></div>
+
+  <div aria-hidden="true" style="position: absolute; left: 541px; top: 54px; width: 19px; height: 62px; border-radius: 6px; background: #0e0e10"></div>
+  <div aria-hidden="true" style="position: absolute; left: 543px; top: 56px; width: 15px; height: 58px; border-radius: 5px; background: repeating-linear-gradient(180deg, #4a4b51 0 2px, #1c1d20 2px 4.5px)"></div>
+  <div aria-hidden="true" style="position: absolute; left: 543px; top: 56px; width: 15px; height: 58px; border-radius: 5px; background: linear-gradient(90deg, rgba(0,0,0,0.5) 0%, rgba(255,255,255,0.12) 45%, rgba(0,0,0,0.55) 100%)"></div>
+  <div aria-hidden="true" style="position: absolute; left: 544px; top: 128px; width: 14px; height: 92px; background: #121214; clip-path: polygon(0 0, calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%)"></div>
+  <div aria-hidden="true" style="position: absolute; left: 544px; top: 130px; width: 12px; height: 88px; background: linear-gradient(270deg, #26272b 0%, #3c3d42 100%); clip-path: polygon(0 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%)"></div>
+
+  <div aria-hidden="true" style="position: absolute; left: 14px; top: 12px; width: 532px; height: 228px; background: #121214; clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 18px, 100% calc(100% - 18px), calc(100% - 18px) 100%, 18px 100%, 0 calc(100% - 18px), 0 18px)"></div>
+  <div aria-hidden="true" style="position: absolute; left: 16px; top: 14px; width: 528px; height: 224px; background: radial-gradient(circle at 18% 22%, rgba(110,84,44,0.10) 0%, transparent 26%), radial-gradient(circle at 74% 82%, rgba(110,84,44,0.09) 0%, transparent 22%), radial-gradient(circle at 92% 14%, rgba(110,84,44,0.08) 0%, transparent 18%), linear-gradient(180deg, #e7ddc6 0%, #dcd0b6 55%, #cdbf9f 100%); clip-path: polygon(17px 0, calc(100% - 17px) 0, 100% 17px, 100% calc(100% - 17px), calc(100% - 17px) 100%, 17px 100%, 0 calc(100% - 17px), 0 17px)"></div>
+  <div aria-hidden="true" style="position: absolute; left: 33px; top: 15px; width: 494px; height: 2px; background: rgba(255,255,255,0.55)"></div>
+
+  <div aria-hidden="true" style="position: absolute; left: 335px; top: 14px; width: 2px; height: 30px; background: rgba(48,40,28,0.28)"></div>
+  <div aria-hidden="true" style="position: absolute; left: 337px; top: 14px; width: 2px; height: 30px; background: rgba(255,255,255,0.45)"></div>
+  <div aria-hidden="true" style="position: absolute; left: 337px; top: 14px; width: 207px; height: 32px; background: rgba(48,40,28,0.05); clip-path: polygon(0 0, 100% 0, 100% 100%, 10px 100%, 0 calc(100% - 10px))"></div>
+  <div aria-hidden="true" style="position: absolute; left: 92px; top: 20px; width: 24px; height: 1px; background: rgba(48,40,28,0.2); transform: rotate(-12deg)"></div>
+  <div aria-hidden="true" style="position: absolute; left: 300px; top: 21px; width: 16px; height: 1px; background: rgba(48,40,28,0.18); transform: rotate(18deg)"></div>
+  <div aria-hidden="true" style="position: absolute; left: 470px; top: 228px; width: 20px; height: 1px; background: rgba(48,40,28,0.2); transform: rotate(-20deg)"></div>
+  <div aria-hidden="true" style="position: absolute; left: 236px; top: 176px; width: 14px; height: 1px; background: rgba(48,40,28,0.18); transform: rotate(30deg)"></div>
+
+  <div aria-hidden="true" style="position: absolute; left: 31px; top: 23px; width: 12px; height: 12px; box-sizing: border-box; border-radius: 6px; border: 1.5px solid #121214; background: radial-gradient(circle at 40% 35%, #6d685d 0%, #3a3630 100%)"></div>
+  <div aria-hidden="true" style="position: absolute; left: 36px; top: 25px; width: 2px; height: 8px; background: #121214; transform: rotate(45deg)"></div>
+  <div aria-hidden="true" style="position: absolute; left: 36px; top: 25px; width: 2px; height: 8px; background: #121214; transform: rotate(-45deg)"></div>
+  <div aria-hidden="true" style="position: absolute; left: 514px; top: 36px; width: 12px; height: 12px; box-sizing: border-box; border-radius: 6px; border: 1.5px solid #121214; background: radial-gradient(circle at 40% 35%, #6d685d 0%, #3a3630 100%)"></div>
+  <div aria-hidden="true" style="position: absolute; left: 519px; top: 38px; width: 2px; height: 8px; background: #121214; transform: rotate(45deg)"></div>
+  <div aria-hidden="true" style="position: absolute; left: 519px; top: 38px; width: 2px; height: 8px; background: #121214; transform: rotate(-45deg)"></div>
+  <div aria-hidden="true" style="position: absolute; left: 22px; top: 166px; width: 12px; height: 12px; box-sizing: border-box; border-radius: 6px; border: 1.5px solid #121214; background: radial-gradient(circle at 40% 35%, #6d685d 0%, #3a3630 100%)"></div>
+  <div aria-hidden="true" style="position: absolute; left: 27px; top: 168px; width: 2px; height: 8px; background: #121214; transform: rotate(45deg)"></div>
+  <div aria-hidden="true" style="position: absolute; left: 27px; top: 168px; width: 2px; height: 8px; background: #121214; transform: rotate(-45deg)"></div>
+  <div aria-hidden="true" style="position: absolute; left: 516px; top: 176px; width: 12px; height: 12px; box-sizing: border-box; border-radius: 6px; border: 1.5px solid #121214; background: radial-gradient(circle at 40% 35%, #6d685d 0%, #3a3630 100%)"></div>
+  <div aria-hidden="true" style="position: absolute; left: 521px; top: 178px; width: 2px; height: 8px; background: #121214; transform: rotate(45deg)"></div>
+  <div aria-hidden="true" style="position: absolute; left: 521px; top: 178px; width: 2px; height: 8px; background: #121214; transform: rotate(-45deg)"></div>
+
+  <button id="led" aria-label="Đổi màu" title="Đổi màu" class="ledbtn" style="padding: 0; cursor: pointer; position: absolute; left: 58px; top: 27px; width: 14px; height: 14px; box-sizing: border-box; border-radius: 4px; border: 2px solid #121214; background: radial-gradient(circle at 40% 35%, #ffc98a 0%, var(--accent) 40%, #c7580c 100%); box-shadow: 0 0 8px var(--accent), 0 0 2px var(--accent); animation: ad-led 1.8s ease-in-out infinite; "></button>
+  <div style="position: absolute; left: 78px; top: 20px; font-size: 22px; line-height: 26px; font-weight: 700; letter-spacing: 0.02em; color: #1e1d20">ARCHIVE</div>
+  <div aria-hidden="true" style="position: absolute; left: 176px; top: 24px; width: 2px; height: 22px; background: #a39780"></div>
+  <div style="position: absolute; left: 186px; top: 28px; font-size: 10px; line-height: 14px; font-weight: 600; letter-spacing: 0.08em; color: #4a453c; white-space: nowrap">AUDIO DECK / 01</div>
+  <div aria-hidden="true" style="position: absolute; left: 278px; top: 31px; width: 32px; height: 8px; background: repeating-linear-gradient(115deg, #1e1d20 0 3px, transparent 3px 7px)"></div>
+
+  <button id="linkBtn" aria-label="Dán link YouTube" title="Dán link YouTube" style="cursor: pointer; font-family: inherit; position: absolute; left: 352px; top: 25px; width: 84px; height: 22px; box-sizing: border-box; border-radius: 9px; border: 2px solid #121214; background: linear-gradient(180deg, #34353a 0%, #222327 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.14); display: flex; align-items: center; gap: 6px; padding: 0 8px 0 5px">
+    <div aria-hidden="true" style="width: 5px; height: 5px; border-radius: 3px; background: #0b0b0d; box-shadow: inset 0 1px 1px rgba(255,255,255,0.2)"></div>
+    <div aria-hidden="true" style="width: 14px; height: 10px; border-radius: 3px; background: var(--accent); display: flex; align-items: center; justify-content: center">
+      <svg width="6" height="6" viewBox="0 0 6 6"><path d="M1 0.5 5.5 3 1 5.5Z" fill="#ffffff"></path></svg>
+    </div>
+    <div style="font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em; color: #efe6d6; white-space: nowrap">YT-MUSIC</div>
+  </button>
+  <button id="min" aria-label="Thu nhỏ" style="position: absolute; left: 442px; top: 25px; width: 30px; height: 22px; padding: 0; border-radius: 6px; border: 2px solid #121214; background: linear-gradient(180deg, #3a3b41 0%, #232428 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 2px 0 #0b0b0d; display: flex; align-items: center; justify-content: center; cursor: pointer">
+    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6h7" stroke="#efe6d6" stroke-width="2.2" stroke-linecap="round" fill="none"></path></svg>
+  </button>
+  <button id="close" aria-label="Đóng" style="position: absolute; left: 477px; top: 25px; width: 30px; height: 22px; padding: 0; border-radius: 6px; border: 2px solid #121214; background: linear-gradient(180deg, #3a3b41 0%, #232428 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 2px 0 #0b0b0d; display: flex; align-items: center; justify-content: center; cursor: pointer">
+    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6" stroke="#efe6d6" stroke-width="2.2" stroke-linecap="round" fill="none"></path></svg>
+  </button>
+
+  <div aria-hidden="true" style="position: absolute; left: 14px; top: 60px; width: 30px; height: 104px; background: #121214; clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%)"></div>
+  <div aria-hidden="true" style="position: absolute; left: 16px; top: 62px; width: 26px; height: 100px; background: linear-gradient(90deg, #232428 0%, #34353a 100%); clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%)"></div>
+  <div aria-hidden="true" style="position: absolute; left: 26px; top: 80px; width: 8px; height: 66px; box-sizing: border-box; border-radius: 3px; border: 1.5px solid #121214; background: linear-gradient(90deg, #c7580c 0%, var(--accent) 50%, #ffb35a 100%); box-shadow: 0 0 8px var(--accent-soft)"></div>
+
+  <div aria-hidden="true" style="position: absolute; left: 519px; top: 130px; width: 7px; height: 40px; box-sizing: border-box; border-radius: 3px; border: 1.5px solid #121214; background: linear-gradient(90deg, #ffb35a 0%, var(--accent) 50%, #c7580c 100%); box-shadow: 0 0 8px var(--accent-soft)"></div>
+
+  <div aria-hidden="true" style="position: absolute; left: 300px; top: 44px; width: 44px; height: 10px; background: #121214; clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 100%, 0 100%)"></div>
+  <div aria-hidden="true" style="position: absolute; left: 310px; top: 47px; width: 24px; height: 3px; border-radius: 2px; background: #4a4b51"></div>
+
+  <div aria-hidden="true" style="position: absolute; left: 44px; top: 52px; width: 470px; height: 122px; box-sizing: border-box; border-radius: 15px; border: 3px solid #121214; background: linear-gradient(180deg, #2c2d32 0%, #1c1d21 100%); box-shadow: inset 0 0 0 2px #38393f, inset 0 2px 0 3px rgba(255,255,255,0.05)"></div>
+
+  <div id="cover" role="img" aria-label="Ảnh bìa bài hát" style="background-size: cover; background-position: center; position: absolute; left: 56px; top: 62px; width: 102px; height: 102px; box-sizing: border-box; border-radius: 4px; overflow: hidden; background: linear-gradient(180deg, #1c2050 0%, #3d2f78 22%, #8a4f9c 42%, #e07a92 58%, #ffb27a 66%, #4a3768 74%, #1d1a35 100%)">
+    <div aria-hidden="true" style="position: absolute; left: 44px; top: 18px; width: 44px; height: 1.5px; background: linear-gradient(90deg, transparent 0%, #fff4e6 100%); transform: rotate(-32deg)"></div>
+    <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 30px; background: linear-gradient(180deg, transparent 0%, #120f22 70%)"></div>
+    <div aria-hidden="true" style="position: absolute; left: 72px; bottom: 12px; width: 2px; height: 40px; background: #120f22"></div>
+    <div aria-hidden="true" style="position: absolute; left: 66px; bottom: 44px; width: 14px; height: 2px; background: #120f22"></div>
+  </div>
+  <div aria-hidden="true" style="position: absolute; left: 54px; top: 60px; width: 14px; height: 14px; box-sizing: border-box; border-left: 2px solid var(--accent); border-top: 2px solid var(--accent)"></div>
+  <div aria-hidden="true" style="position: absolute; left: 146px; top: 60px; width: 14px; height: 14px; box-sizing: border-box; border-right: 2px solid var(--accent); border-top: 2px solid var(--accent)"></div>
+  <div aria-hidden="true" style="position: absolute; left: 54px; top: 152px; width: 14px; height: 14px; box-sizing: border-box; border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent)"></div>
+  <div aria-hidden="true" style="position: absolute; left: 146px; top: 152px; width: 14px; height: 14px; box-sizing: border-box; border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent)"></div>
+  <svg aria-hidden="true" width="8" height="8" viewBox="0 0 8 8" style="position: absolute; left: 62px; top: 68px"><path d="M1 1l6 6M7 1 1 7" stroke="#fff4e6" stroke-width="1.2" stroke-linecap="round" fill="none"></path></svg>
+  <svg aria-hidden="true" width="8" height="8" viewBox="0 0 8 8" style="position: absolute; left: 144px; top: 150px"><path d="M7 1 7 7 1 7Z" fill="none" stroke="#fff4e6" stroke-width="1" stroke-linejoin="round"></path><path d="M7 4 4 7" stroke="#fff4e6" stroke-width="1"></path></svg>
+
+  <div style="position: absolute; left: 166px; top: 60px; width: 340px; height: 106px; box-sizing: border-box; border-radius: 8px; border: 1px solid #2a2b30; background: radial-gradient(70% 90% at 92% 100%, #3a1e08 0%, #140c07 45%, #0b0b0d 75%); overflow: hidden">
+    <div aria-hidden="true" style="position: absolute; inset: 0; background: repeating-linear-gradient(180deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 3px)"></div>
+
+    <div id="bars" aria-hidden="true" style="position: absolute; left: 10px; right: 10px; top: 12px; height: 64px; display: flex; align-items: flex-end; gap: 1.5px">
+      
+    </div>
+    <div aria-hidden="true" style="position: absolute; left: 10px; right: 10px; top: 77px; height: 1px; background: linear-gradient(90deg, #3a2a1c 0%, #3a2a1c 20%, var(--accent) 26%, #3a2a1c 32%, #3a2a1c 60%, var(--accent) 66%, #3a2a1c 72%, #3a2a1c 100%)"></div>
+
+    <div style="position: absolute; left: 10px; top: 7px; display: flex; align-items: center; gap: 6px">
+      <div aria-hidden="true" style="width: 2px; height: 10px; background: var(--accent)"></div>
+      <div style="font-size: 10.5px; line-height: 12px; font-weight: 700; letter-spacing: 0.06em; color: var(--accent)" id="status">NOW PLAYING</div>
+      <div aria-hidden="true" style="width: 20px; height: 7px; background: repeating-linear-gradient(115deg, var(--accent) 0 2.5px, transparent 2.5px 5.5px)"></div>
+    </div>
+    <div id="title" style="position: absolute; left: 10px; top: 21px; width: 252px; font-family: Inter, 'Segoe UI', sans-serif; font-size: 15px; line-height: 20px; font-weight: 600; color: #f3ede3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Nhạc Chill TikTok - Cô Thắm Không Về</div>
+    <div style="position: absolute; left: 10px; top: 44px; display: flex; align-items: center; gap: 16px; font-family: Inter, 'Segoe UI', sans-serif; font-size: 10.5px; line-height: 12px; font-weight: 500; color: #a8a196">
+      <div style="display: flex; align-items: center; gap: 5px">
+        <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="3.8" r="2.5" fill="#a8a196"></circle><path d="M1.2 11.5c0-2.7 2.1-4.3 4.8-4.3s4.8 1.6 4.8 4.3Z" fill="#a8a196"></path></svg>
+        <div id="artist" style="max-width: 150px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Various Artists</div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 5px">
+        <svg width="14" height="10" viewBox="0 0 14 10" aria-hidden="true"><rect x="0.5" y="0.5" width="13" height="9" rx="2.5" fill="#a8a196"></rect><path d="M5.5 3 9.5 5 5.5 7Z" fill="#0b0b0d"></path></svg>
+        <div>YouTube</div>
+      </div>
+    </div>
+
+    <div style="position: absolute; left: 10px; right: 10px; top: 84px; height: 14px; display: flex; align-items: center; gap: 10px; font-family: Inter, 'Segoe UI', sans-serif; font-size: 11.5px; font-weight: 500; color: #ece5d8">
+      <div id="cur">0:00</div>
+      <div id="bar" style="flex: 1 1 auto; height: 4px; border-radius: 2px; background: #2c2d33; position: relative; cursor: pointer">
+        <div id="prog" style="position: absolute; left: 0; top: 0; bottom: 0; width: 0%;  border-radius: 2px; background: linear-gradient(90deg, #d86a10 0%, var(--accent) 100%); box-shadow: 0 0 6px var(--accent-soft)"></div>
+        <div id="progKnob" style="position: absolute; left: 0%; top: -4px; width: 12px; height: 12px; margin-left: -6px; box-sizing: border-box; border-radius: 6px; background: radial-gradient(circle at 40% 35%, #ffe6c4 0%, var(--accent) 70%); border: 1.5px solid #fff1dd; box-shadow: 0 0 8px var(--accent)"></div>
+      </div>
+      <div id="dur">0:00</div>
+    </div>
+  </div>
+
+  <div aria-hidden="true" style="position: absolute; left: 34px; top: 182px; width: 188px; height: 44px; background: #121214; clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 calc(100% - 14px), 0 14px)"></div>
+  <div style="position: absolute; left: 36px; top: 184px; width: 184px; height: 40px; background: linear-gradient(180deg, #3a3b41 0%, #26272b 55%, #1e1f22 100%); clip-path: polygon(13px 0, 100% 0, 100% 100%, 13px 100%, 0 calc(100% - 13px), 0 13px); display: flex; align-items: center; gap: 9px; padding: 0 10px 0 22px; box-sizing: border-box">
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex: none"><path d="M3.5 9h4l5-4.2v14.4l-5-4.2h-4Z" fill="#efe6d6"></path><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" stroke="#efe6d6" stroke-width="2" stroke-linecap="round" fill="none"></path></svg>
+    <div id="vol" style="cursor: pointer; flex: 1 1 auto; height: 6px; border-radius: 3px; background: #121214; box-shadow: inset 0 1px 1px rgba(0,0,0,0.6); position: relative">
+      <div id="volFill" style="position: absolute; left: 0; top: 0; bottom: 0; width: 70%;  border-radius: 3px; background: linear-gradient(90deg, #d86a10 0%, var(--accent) 100%)"></div>
+      <div id="volKnob" style="position: absolute; left: 70%; top: -5px; width: 16px; height: 16px; margin-left: -8px; box-sizing: border-box; border-radius: 8px; border: 1.5px solid #121214; background: radial-gradient(circle at 40% 30%, #fbf5ea 0%, #cfc6b3 100%); box-shadow: 0 2px 2px rgba(0,0,0,0.5)"></div>
+    </div>
+    <div style="font-family: Inter, 'Segoe UI', sans-serif; font-size: 12px; font-weight: 600; color: #efe6d6; width: 30px; text-align: right" id="volTxt">70%</div>
+  </div>
+
+  <div aria-hidden="true" style="position: absolute; left: 288px; top: 179px; width: 4px; height: 4px; border-radius: 2px; background: #3a3630"></div>
+  <div aria-hidden="true" style="position: absolute; left: 342px; top: 179px; width: 4px; height: 4px; border-radius: 2px; background: #3a3630"></div>
+  <div aria-hidden="true" style="position: absolute; left: 288px; top: 228px; width: 4px; height: 4px; border-radius: 2px; background: #3a3630"></div>
+  <div aria-hidden="true" style="position: absolute; left: 342px; top: 228px; width: 4px; height: 4px; border-radius: 2px; background: #3a3630"></div>
+
+  <button id="prev" aria-label="Bài trước" style="position: absolute; left: 234px; top: 186px; width: 52px; height: 37px; padding: 2px; border: 0; background: #121214; clip-path: polygon(10px 0, 100% 0, 100% 100%, 10px 100%, 0 calc(100% - 10px), 0 10px); cursor: pointer">
+    <span style="display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; background: linear-gradient(180deg, #3e3f45 0%, #26272b 60%, #1e1f22 100%); clip-path: polygon(9px 0, 100% 0, 100% 100%, 9px 100%, 0 calc(100% - 9px), 0 9px)">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14" stroke="#efe6d6" stroke-width="3" stroke-linecap="round" fill="none"></path><path d="M20 5v14l-9.5-7Z" fill="#efe6d6" stroke="#efe6d6" stroke-width="1.5" stroke-linejoin="round"></path></svg>
+    </span>
+  </button>
+  <button id="next" aria-label="Bài sau" style="position: absolute; left: 348px; top: 186px; width: 52px; height: 37px; padding: 2px; border: 0; background: #121214; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%); cursor: pointer">
+    <span style="display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; background: linear-gradient(180deg, #3e3f45 0%, #26272b 60%, #1e1f22 100%); clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%)">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v14" stroke="#efe6d6" stroke-width="3" stroke-linecap="round" fill="none"></path><path d="M4 5v14l9.5-7Z" fill="#efe6d6" stroke="#efe6d6" stroke-width="1.5" stroke-linejoin="round"></path></svg>
+    </span>
+  </button>
+
+  <div aria-hidden="true" style="position: absolute; left: 287px; top: 176px; width: 60px; height: 60px; box-sizing: border-box; border-radius: 30px; border: 2px solid #121214; background: radial-gradient(circle at 50% 40%, #3a3b41 0%, #1c1d20 70%); box-shadow: 0 3px 0 #0b0b0d"></div>
+  <div aria-hidden="true" style="position: absolute; left: 292px; top: 181px; width: 50px; height: 50px; box-sizing: border-box; border-radius: 25px; border: 2px solid #0b0b0d; background: #2a2b30"></div>
+  <button id="play" aria-label="Phát hoặc tạm dừng" style="position: absolute; left: 295px; top: 184px; width: 44px; height: 44px; padding: 0; border-radius: 22px; border: 2px solid #121214; background: radial-gradient(circle at 38% 30%, #ffc27a 0%, var(--accent) 48%, #c9580c 100%); box-shadow: 0 0 12px var(--accent-soft), inset 0 2px 0 rgba(255,255,255,0.45), inset 0 -3px 0 rgba(0,0,0,0.18); display: flex; align-items: center; justify-content: center; cursor: pointer">
+    <span id="icoPause" class="ico">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="#fff6ea" stroke-width="4.2" stroke-linecap="round" fill="none"></path></svg>
+    </span>
+    <span id="icoPlay" class="ico" hidden>
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 19 12 8 19Z" fill="#fff6ea" stroke="#fff6ea" stroke-width="2" stroke-linejoin="round"></path></svg>
+    </span>
+  </button>
+
+  <button id="shuffle" aria-label="Phát ngẫu nhiên" style="position: absolute; left: 412px; top: 185px; width: 47px; height: 39px; padding: 2px; border: 0; background: #121214; clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 7px, 100% calc(100% - 7px), calc(100% - 7px) 100%, 7px 100%, 0 calc(100% - 7px), 0 7px); cursor: pointer">
+    <span style="display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; background: linear-gradient(180deg, #3e3f45 0%, #26272b 60%, #1e1f22 100%); clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px)">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c4.5 0 6.5 10 11 10H21M3 17h3.5c1.6 0 2.8-1.2 3.8-2.7M13.7 9.7C14.7 8.2 15.9 7 17.5 7H21M18 4l3 3-3 3M18 14l3 3-3 3" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"></path></svg>
+    </span>
+  </button>
+  <button id="repeat" aria-label="Lặp lại" style="position: absolute; left: 463px; top: 185px; width: 47px; height: 39px; padding: 2px; border: 0; background: #121214; clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 7px, 100% calc(100% - 7px), calc(100% - 7px) 100%, 7px 100%, 0 calc(100% - 7px), 0 7px); cursor: pointer">
+    <span style="display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; background: linear-gradient(180deg, #3e3f45 0%, #26272b 60%, #1e1f22 100%); clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px)">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12V9.5A3.5 3.5 0 0 1 7.5 6H19M16 3l3 3-3 3M20 12v2.5a3.5 3.5 0 0 1-3.5 3.5H5M8 21l-3-3 3-3" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"></path></svg>
+    </span>
+  </button>
+
+  <div aria-hidden="true" style="position: absolute; left: 50px; top: 230px; width: 76px; height: 7px; display: flex; flex-direction: column; justify-content: space-between">
+    <div style="height: 2px; border-radius: 1px; background: #2a2724"></div>
+    <div style="height: 2px; border-radius: 1px; background: #2a2724"></div>
+  </div>
+  <div aria-hidden="true" style="position: absolute; left: 148px; top: 228px; width: 64px; height: 10px; background: repeating-linear-gradient(115deg, #232225 0 4px, transparent 4px 8px); clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 6px 100%)"></div>
+  <div aria-hidden="true" style="position: absolute; left: 400px; top: 230px; width: 88px; height: 7px; display: flex; flex-direction: column; justify-content: space-between">
+    <div style="height: 2px; border-radius: 1px; background: #2a2724"></div>
+    <div style="height: 2px; border-radius: 1px; background: #2a2724"></div>
+  </div>
+
+  <div aria-hidden="true" style="position: absolute; left: 70px; top: 244px; width: 70px; height: 6px; background: #1b1c1f; clip-path: polygon(0 0, 100% 0, calc(100% - 5px) 100%, 5px 100%)"></div>
+  <div aria-hidden="true" style="position: absolute; left: 410px; top: 244px; width: 80px; height: 6px; background: #1b1c1f; clip-path: polygon(0 0, 100% 0, calc(100% - 5px) 100%, 5px 100%)"></div>
+
+  <div data-tauri-drag-region style="position: absolute; left: 76px; top: 14px; width: 270px; height: 34px"></div>
+  <div data-tauri-drag-region style="position: absolute; left: 16px; top: 226px; width: 528px; height: 22px"></div>
+  <button id="pin" aria-label="Ghim trên cùng" title="Ghim trên cùng" style="position: absolute; left: 539px; top: 52px; width: 21px; height: 66px; padding: 0; border: 0; background: transparent; cursor: pointer"></button>
+  <div id="linkRow" style="position: absolute; left: 166px; top: 60px; width: 340px; height: 106px; box-sizing: border-box; border-radius: 8px; background: rgba(11,11,13,0.96); border: 1px solid #2a2b30; padding: 14px 14px; display: none; flex-direction: column; justify-content: center; gap: 8px; z-index: 5">
+    <div style="font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; color: var(--accent)">| PASTE YOUTUBE LINK / PLAYLIST</div>
+    <div style="display: flex; gap: 8px">
+      <input id="url" type="text" placeholder="https://youtube.com/watch?v=..." style="flex: 1; min-width: 0; height: 30px; box-sizing: border-box; border-radius: 6px; border: 1px solid var(--accent); background: #16171a; color: #f3ede3; font: 500 12px Inter, 'Segoe UI', sans-serif; padding: 0 10px; outline: none">
+      <button id="go" style="height: 30px; padding: 0 14px; border-radius: 6px; border: 2px solid #121214; background: var(--accent); color: #1a1208; font: 700 12px 'Chakra Petch', sans-serif; letter-spacing: 0.06em; cursor: pointer">PLAY</button>
+    </div>
+    <div style="font: 500 10px Inter, sans-serif; color: #8e877c">Enter để phát · Esc để đóng</div>
+  </div>
+</div>
+</div>
+<div id="yt"></div>
+<script>
+// Cầu nối sang lõi Rust. Giữ nguyên tên window.app như bản Electron cũ
+// để toàn bộ phần giao diện bên dưới không phải sửa gì.
+(function () {
+  const T = window.__TAURI__;
+  if (!T) return;
+  const inv = T.core.invoke;
+  window.app = {
+    close: () => inv("win_close"),
+    minimize: () => inv("win_minimize"),
+    togglePin: () => inv("win_toggle_pin"),
+    isPinned: () => inv("win_is_pinned"),
+    zoomStep: dir => inv("win_zoom_step", { dir }),
+    menu: () => inv("win_menu"),
+    onZoom: cb => T.event.listen("zoom", e => cb(e.payload)),
+    ready: () => inv("ui_ready")
+  };
+})();
+</script>
+<script>
+const ACCENTS = ["#ff8c1a", "#ffc43d", "#5fe0a0", "#6cc4ff", "#ff5d73"];
+const $ = id => document.getElementById(id);
+const store = {
+  get(k, d) { try { return localStorage.getItem(k) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} }
+};
+
+// ---- Màu nhấn ----
+let accent = store.get("accent", ACCENTS[0]);
+function applyAccent() {
+  document.documentElement.style.setProperty("--accent", accent);
+  document.documentElement.style.setProperty("--accent-soft", accent + "99");
+  store.set("accent", accent);
+}
+$("led").onclick = () => { accent = ACCENTS[(ACCENTS.indexOf(accent) + 1) % ACCENTS.length]; applyAccent(); flash("COLOR"); };
+applyAccent();
+
+// ---- Dải phổ nhạc ----
+(function buildBars() {
+  const box = $("bars"), N = 70;
+  for (let i = 0; i < N; i++) {
+    let h;
+    if (i < 56) { h = 4 + ((i * 37) % 7) + ((i * 13) % 5); if (i % 11 === 4) h += 8; if (i % 17 === 9) h += 5; }
+    else { const k = i - 56; h = 20 + k * 3.2 + ((k * 29) % 4) * 3; if (k === 11) h = 62; if (k === 9) h = 58; }
+    const d = document.createElement("div");
+    d.className = "bar-i";
+    d.style.height = Math.min(64, Math.round(h)) + "px";
+    d.style.animationDuration = (0.6 + ((i * 29) % 9) / 10) + "s";
+    d.style.animationDelay = (-((i * 41) % 13) / 10) + "s";
+    box.appendChild(d);
+  }
+})();
+
+// ---- Trạng thái ----
+let statusBase = "NOW PLAYING", flashT;
+function setStatus(s) { statusBase = s; if (!flashT) $("status").textContent = s; }
+function flash(s) {
+  clearTimeout(flashT); $("status").textContent = s;
+  flashT = setTimeout(() => { flashT = null; $("status").textContent = statusBase; }, 1200);
+}
+
+// ---- Cửa sổ (chỉ có khi chạy trong app exe) ----
+if (window.app) {
+  $("min").onclick = () => window.app.minimize();
+  $("close").onclick = () => window.app.close();
+  $("pin").onclick = () => window.app.togglePin().then(on => flash(on ? "PINNED" : "UNPINNED"));
+  // Chuột phải: menu kích thước / ghim / thoát. Ctrl + lăn chuột: phóng to, thu nhỏ.
+  window.addEventListener("contextmenu", e => { e.preventDefault(); window.app.menu(); });
+  window.addEventListener("wheel", e => {
+    if (!e.ctrlKey) return;
+    e.preventDefault(); e.stopPropagation();
+    window.app.zoomStep(e.deltaY < 0 ? 1 : -1);
+  }, { passive: false, capture: true });
+  let firstZoom = true;
+  window.app.onZoom(z => { if (!firstZoom) flash("SIZE " + Math.round(z * 100) + "%"); firstZoom = false; });
+}
+
+// ---- Dán link ----
+function showLink(on) {
+  $("linkRow").style.display = on ? "flex" : "none";
+  if (on) { $("url").value = store.get("last", ""); $("url").focus(); $("url").select(); }
+}
+$("linkBtn").onclick = () => showLink($("linkRow").style.display !== "flex");
+$("go").onclick = () => load($("url").value);
+$("url").onkeydown = e => {
+  if (e.key === "Enter") load($("url").value);
+  if (e.key === "Escape") showLink(false);
+};
+
+// ---- YouTube ----
+let player, ready = false, playing = false;
+let shuffle = store.get("shuffle", "0") === "1";
+let repeat = store.get("repeat", "1") === "1";
+let vol = +store.get("vol", 70);
+$("shuffle").classList.toggle("on", shuffle);
+$("repeat").classList.toggle("on", repeat);
+
+const tag = document.createElement("script");
+tag.src = "https://www.youtube.com/iframe_api";
+document.head.appendChild(tag);
+
+window.onYouTubeIframeAPIReady = () => {
+  player = new YT.Player("yt", {
+    width: 2, height: 2,
+    playerVars: { playsinline: 1, controls: 0 },
+    events: {
+      onReady: () => {
+        ready = true;
+        setVol(vol, false);
+        const last = store.get("last", "");
+        if (last) load(last, false); else showLink(true);
+      },
+      onStateChange: onState,
+      onError: () => setStatus("ERROR")
+    }
+  });
+};
+
+function parse(u) {
+  try {
+    const x = new URL(u.trim());
+    const list = x.searchParams.get("list");
+    const v = x.searchParams.get("v") || (x.hostname === "youtu.be" ? x.pathname.slice(1) : null);
+    return { list, v };
+  } catch { return /^[\w-]{11}$/.test(u.trim()) ? { v: u.trim() } : {}; }
+}
+const isList = () => !!parse(store.get("last", "")).list;
+
+function load(u, autoplay = true) {
+  const { list, v } = parse(u);
+  if (!list && !v) { flash("BAD LINK"); return; }
+  if (!ready) return;
+  store.set("last", u);
+  const fn = autoplay ? "load" : "cue";
+  if (list) player[fn + "Playlist"]({ list, listType: "playlist", index: 0 });
+  else player[fn + "VideoById"](v);
+  showLink(false);
+  setStatus(autoplay ? "LOADING" : "READY");
+}
+
+$("play").onclick = () => { if (ready) playing ? player.pauseVideo() : player.playVideo(); };
+$("prev").onclick = () => {
+  if (!ready) return;
+  if (player.getCurrentTime() > 4 || !isList()) player.seekTo(0, true); else player.previousVideo();
+};
+$("next").onclick = () => ready && player.nextVideo();
+$("shuffle").onclick = () => {
+  shuffle = !shuffle; store.set("shuffle", shuffle ? "1" : "0");
+  $("shuffle").classList.toggle("on", shuffle);
+  if (ready && isList()) player.setShuffle(shuffle);
+  flash(shuffle ? "SHUFFLE ON" : "SHUFFLE OFF");
+};
+$("repeat").onclick = () => {
+  repeat = !repeat; store.set("repeat", repeat ? "1" : "0");
+  $("repeat").classList.toggle("on", repeat);
+  if (ready && isList()) player.setLoop(repeat);
+  flash(repeat ? "REPEAT ON" : "REPEAT OFF");
+};
+
+function onState(e) {
+  playing = e.data === 1;
+  $("icoPause").hidden = !playing;
+  $("icoPlay").hidden = playing;
+  $("app").classList.toggle("paused", !playing);
+  setStatus({ "-1": "READY", 0: "ENDED", 1: "NOW PLAYING", 2: "PAUSED", 3: "BUFFERING", 5: "READY" }[e.data] || statusBase);
+  if (e.data === 1 && isList()) { player.setShuffle(shuffle); player.setLoop(repeat); }
+  const d = player.getVideoData && player.getVideoData();
+  if (d && d.title) {
+    $("title").textContent = d.title;
+    $("title").title = d.title;
+    $("artist").textContent = d.author || "YouTube";
+    $("cover").style.background = `#111 url(https://i.ytimg.com/vi/${d.video_id}/mqdefault.jpg) center / cover no-repeat`;
+    $("cover").classList.add("has");
+  }
+  if (e.data === 0 && !isList() && repeat) player.playVideo();
+}
+
+// ---- Thanh kéo (tiến trình + âm lượng) ----
+function dragBar(el, onPct) {
+  const pct = e => { const r = el.getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); };
+  el.addEventListener("pointerdown", e => {
+    el.setPointerCapture(e.pointerId); onPct(pct(e), false);
+    const mv = ev => onPct(pct(ev), false);
+    const up = ev => { onPct(pct(ev), true); el.removeEventListener("pointermove", mv); el.removeEventListener("pointerup", up); };
+    el.addEventListener("pointermove", mv); el.addEventListener("pointerup", up);
+  });
+}
+let seeking = false;
+dragBar($("bar"), (p, done) => {
+  if (!ready || !player.getDuration()) return;
+  seeking = !done;
+  showProgress(p * player.getDuration(), player.getDuration());
+  if (done) player.seekTo(p * player.getDuration(), true);
+});
+function setVol(v, show = true) {
+  vol = Math.round(Math.max(0, Math.min(100, v)));
+  $("volFill").style.width = vol + "%";
+  $("volKnob").style.left = vol + "%";
+  $("volTxt").textContent = vol + "%";
+  store.set("vol", vol);
+  if (ready) { player.setVolume(vol); vol === 0 ? player.mute() : player.unMute(); }
+}
+dragBar($("vol"), p => setVol(p * 100));
+$("vol").parentElement.addEventListener("wheel", e => { if (e.ctrlKey) return; e.preventDefault(); setVol(vol + (e.deltaY < 0 ? 5 : -5)); }, { passive: false });
+setVol(vol, false);
+
+const fmt = s => {
+  s = Math.max(0, Math.floor(s || 0));
+  const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = String(s % 60).padStart(2, "0");
+  return h ? `${h}:${String(m).padStart(2, "0")}:${ss}` : `${String(m).padStart(2, "0")}:${ss}`;
+};
+function showProgress(c, d) {
+  const p = d ? (c / d * 100) + "%" : "0%";
+  $("prog").style.width = p; $("progKnob").style.left = p;
+  $("cur").textContent = fmt(c); $("dur").textContent = fmt(d);
+}
+setInterval(() => {
+  if (!ready || seeking || !player.getDuration) return;
+  showProgress(player.getCurrentTime(), player.getDuration());
+}, 500);
+showProgress(0, 0);
+$("app").classList.add("paused");
+$("icoPause").hidden = true;
+$("icoPlay").hidden = false;
+
+if (window.app && window.app.ready) window.app.ready();
+</script>
+</body>
+</html>

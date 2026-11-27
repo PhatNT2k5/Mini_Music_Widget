@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-win-zoom-step"
+description = "Enables the win_zoom_step command without any pre-configured scope."
+commands.allow = ["win_zoom_step"]
+
+[[permission]]
+identifier = "deny-win-zoom-step"
+description = "Denies the win_zoom_step command without any pre-configured scope."
+commands.deny = ["win_zoom_step"]

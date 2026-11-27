@@ -1,0 +1,16 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Quyền mặc định cho cửa sổ widget",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "allow-win-close",
+    "allow-win-minimize",
+    "allow-win-toggle-pin",
+    "allow-win-is-pinned",
+    "allow-win-zoom-step",
+    "allow-win-menu",
+    "allow-ui-ready"
+  ]
+}
